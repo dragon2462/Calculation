@@ -1,56 +1,100 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
   <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  
   <style>
-    :root {
-      --links: red;
-    }
-    body {
-      background: auto transparent;
-    }
-    h1 {
-      font-size: 64px;
-      font-family: Verdana;
-      font-style: italic;
-    }
-  </style>
+
+  body {
+    background: rgb(8, 8, 51);
+    font: 24px Verdana, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    justify-content: center;
+    text-align: center;
+  }
+
+  footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display:contents;
+    justify-content: center;
+    align-items: center;
+    background-color: #333;
+    color: white;
+    font-size: 50px;
+    padding: 10px 0;
+  }
+
+#build{
+  bottom: 0;
+  justify-content: center;
+  text-align: center;
+}
+
+  #AngularJS {
+    width: 150px;
+    height: 150px;
+    margin-left: 10px;
+  }
+</style>
 </head>
-<body ng-app="temperature">
 
-<!--   <header>
-    <div ng-controller="myCtrl">
-      <p>Name: <input type="text" ng-model="name"></p>
-      <h1>Hello, {{name}}!</h1>
+<body>
+
+  <div ng-app="temperatureApp">
+    <div class="container" ng-controller="calcFahrenheit">
+      <p>Enter the temperature in Fahrenheit: <input type="text" ng-model="fahrenheit"><br>
+        You entered {{fahrenheit}}° F. <br>
+        Temperature in Celsius: {{ convertToCelsius(fahrenheit) | number:2 }}° C <br>
+        <p>Formula: (Fahrenheit - 32) * 5/9</p>
+      </p>
     </div>
-  </header> -->
-
-  <div ng-controller="calcCtrl">
-    <p>Enter the temperature in Fahrenheit: <input type="text" ng-model="temperature"><br>
-      You entered {{temperature}}° F. <br>
-      Temperature in Celsius: {{ convertToCelsius(temperature) }}° C <br>
-        <p>Formula: (Fahrenheit * 1.8) + 32</p>
-    </p>
+  
+    <div class="container" ng-controller="calcCelsius">
+      <p>Enter the temperature in Celsius: <input type="text" ng-model="celsius"><br>
+        You entered {{celsius}}° C. <br>
+        Temperature in Fahrenheit: {{ convertToFahrenheit(celsius) | number:2 }}° F <br>
+        <p>Formula: (Celsius * 1.8) + 32</p>
+      </p>
+    </div>
   </div>
-
-  <script>
-    var app = angular.module('temperature', []);
-    app.controller('myCtrl', function($scope) {
-      $scope.name = '';
-    });
-
-    app.controller('calcCtrl', function($scope) {
-      $scope.temperature = '';
-
-      $scope.convertToCelsius = function(fahrenheit) {
+    <script>
+    var app = angular.module('temperatureApp', []);
+  
+    app.controller('calcFahrenheit', function ($scope) {
+      $scope.fahrenheit = '';
+  
+      $scope.convertToCelsius = function (fahrenheit) {
         if (!isNaN(parseFloat(fahrenheit)) && isFinite(fahrenheit)) {
-          return ((parseFloat(fahrenheit) - 32) * 5 / 9).toFixed(2);
+          return ((parseFloat(fahrenheit) - 32) * 5 / 9);
+        } else {
+          return '';
+        }
+      };
+    });
+  
+    app.controller('calcCelsius', function ($scope) {
+      $scope.celsius = '';
+  
+      $scope.convertToFahrenheit = function (celsius) {
+        if (!isNaN(parseFloat(celsius)) && isFinite(celsius)) {
+          return ((parseFloat(celsius) * 1.8) + 32);
         } else {
           return '';
         }
       };
     });
   </script>
+  
+  <footer>
+    <p id="build">
+      Built with <img id="AngularJS" src="img/AngularJS_Logo.png">
+    </p>
+  </footer>
 </body>
 </html>
