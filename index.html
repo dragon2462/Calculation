@@ -2,27 +2,22 @@
 <html lang="en-US">
 <head>
   <link href="styles.css" rel="stylesheet">
+  <script src="script.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Temperature Conversion</title>
 </head>
 <body>
-  <div>
-    <div class="container" id="calcFahrenheit">
-      <p>Enter the temperature in Fahrenheit: <input type="text" id="fahrenheit" /><br />
-        You entered <span id="fahrenheitOutput"></span>° F. <br />
-        Temperature in Celsius: <span id="celsiusOutput"></span>° C <br />
-        <p>Formula: (Fahrenheit - 32) * 5/9</p>
-      </p>
-    </div>
+  <label for="input1">Enter first point: </label>
+  <input type="number" id="input1"><br>
+  <label for="input2">Enter second point: </label>
+  <input type="number" id="input2">
+  <button id="calculate" onclick="calculateAverage()">Calculate Average</button>
+  <p id="output"></p>
 
-    <div class="container" id="calcCelsius">
-      <p>Enter the temperature in Celsius: <input type="text" id="celsius" /><br />
-        You entered <span id="celsiusOutput"></span>° C. <br />
-        Temperature in Fahrenheit: <span id="fahrenheitOutput"></span>° F <br />
-        <p>Formula: (Celsius * 1.8) + 32</p>
-      </p>
-    </div>
-  </div>
-  </body>
+<footer>
+<p> Built with</p>
+</footer>
+</body>
 </html>
+
