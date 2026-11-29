@@ -1,1 +1,7 @@
-{}
+{
+  "private": true,
+  "scripts": {
+    "check": "node --check script.js",
+    "test": "node --test"
+  }
+}
