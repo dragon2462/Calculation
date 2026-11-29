@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <link href="styles.css" rel="stylesheet">
+  <script src="percentage.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage Calculator</title>
+</head>
+<body>
+  <nav aria-label="Calculators"><a href="index.html">Temperature</a> <a href="average.html">Average</a> <a href="percentage.html" aria-current="page">Percentage</a></nav>
+  <main>
+    <h1>Percentage Calculator</h1>
+    <form><label for="rate">Percentage (%)</label><input id="rate" type="number" step="any" required><label for="base">Of what number?</label><input id="base" type="number" step="any" required><button>Calculate</button></form>
+    <p id="output" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
+

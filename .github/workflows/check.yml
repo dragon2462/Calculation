@@ -1,4 +1,4 @@
-name: Check and deploy temperature converter
+name: Check and deploy calculators
 
 on:
   push:
@@ -20,6 +20,8 @@ jobs:
         run: npm run check
       - name: Test conversions
         run: npm test
+      - name: Exercise calculator pages in Chrome
+        run: python tests/browser.py
 
   deploy:
     needs: check
@@ -41,7 +43,7 @@ jobs:
       - name: Prepare website files
         run: |
           mkdir _site
-          cp index.html styles.css script.js _site/
+          cp index.html average.html percentage.html styles.css script.js average.js percentage.js _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

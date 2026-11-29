@@ -1,26 +1,12 @@
-body {
-    background: navy;
-    font: 24px Verdana, sans-serif;
-    color: white;
-    margin: 0;
-    padding: 0;
-    position: absolute;
-    justify-content: center;
-    text-align: center;
-  }
-  
-  #build {
-    font-family: Cambria;
-    font-size: 50px;
-  }
-  
-  #AngularJS {
-    width: 150px;
-    height: 150px;
-    margin-left: 10px;
-  }
-
-  footer{
-    background:none;
-
-  }
+* { box-sizing: border-box; }
+body { margin: auto; max-width: 46rem; padding: 1.25rem; font: 1rem/1.5 Verdana, sans-serif; background: #f2f5fb; color: #142641; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+nav a { padding: .5rem .75rem; color: #163d75; }
+nav [aria-current] { background: #dbe7fa; border-radius: .4rem; font-weight: bold; }
+main { margin-top: 2rem; background: white; padding: clamp(1rem, 5vw, 3rem); border-radius: .75rem; }
+h1 { margin-top: 0; font-size: clamp(1.5rem, 5vw, 2.25rem); }
+form { display: grid; gap: .65rem; }
+input, select, textarea, button { min-width: 0; padding: .7rem; font: inherit; }
+textarea { resize: vertical; }
+button { justify-self: start; margin-top: .5rem; background: #183d78; color: white; border: 0; border-radius: .35rem; cursor: pointer; }
+#output { overflow-wrap: anywhere; }
