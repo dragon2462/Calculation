@@ -1,84 +1,27 @@
-import {LitElement, html} from 'lit';
+const temperatureInput = document.getElementById("temperature");
+const unitSelect = document.getElementById("unit");
+const converterForm = document.getElementById("converter");
+const outputElement = document.getElementById("output");
 
-/*export class SimpleGreeting extends LitElement {
-  static properties = {
-    name: {},
-  };
-  // Define scoped styles right with your component, in plain CSS
-  static styles = css`
-    :host {
-      color: blue;
-    }
-  `;
+converterForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const temperature = temperatureInput.valueAsNumber;
 
-  constructor() {
-    super();
-    // Declare reactive properties
-    this.name = 'World';
+  if (!Number.isFinite(temperature)) {
+    outputElement.textContent = "Please enter a valid temperature.";
+    return;
   }
 
-  // Render the UI as a function of component state
-  render() {
-    return html`<p>Hello, ${this.name}!</p>`;
+  const fromCelsius = unitSelect.value === "C";
+  const converted = fromCelsius
+    ? temperature * 1.8 + 32
+    : (temperature - 32) / 1.8;
+
+  if (!Number.isFinite(converted)) {
+    outputElement.textContent = "This temperature is too large to convert.";
+    return;
   }
-}
-customElements.define('simple-greeting', SimpleGreeting);*/
-export class TempConversion extends LitElement{
-  static properties = {
-    temperature: {},
-  };
 
-}
-/* function TempConvert{
-var x;
-var y;
-var z;
-var Celsius;
-var Fahrenheit;
-y = 45;
-Fahrenheit = (x * 1.8) + 32;
-Celsius = (y * 5/9) - 32;
-
-document.write(Celsius);
-} */
-// script.js
-
-function Hello() {
-  console.log("Hello world!");
-}
-
-function main() {
-  let dFirstPoint;
-  let dSecondPoint;
-  let dAverage;
-
-  const inputElement = document.getElementById("input");
-  const outputElement = document.getElementById("output");
-  const buttonElement = document.getElementById("calculate");
-
-  buttonElement.addEventListener("click", () => {
-    dFirstPoint = parseFloat(inputElement.value);
-    dSecondPoint = parseFloat(inputElement.value);
-
-    dAverage = (dFirstPoint + dSecondPoint) / 2;
-
-    outputElement.textContent = "The average of the two points is " + dAverage + ".";
-  });
-}
-
-main();
-document.addEventListener("DOMContentLoaded", function calculateAverage() {
-  const input1 = document.getElementById("input1");
-  const input2 = document.getElementById("input2");
-  const calculateButton = document.getElementById("calculate");
-  const outputElement = document.getElementById("output");
-
-  calculateButton.addEventListener("click", function () {
-    const dFirstPoint = parseFloat(input1.value);
-    const dSecondPoint = parseFloat(input2.value);
-    const dAverage = (dFirstPoint + dSecondPoint) / 2;
-
-    outputElement.textContent = "The average of the two points is " + dAverage + ".";
-  });
+  const result = Number(converted.toFixed(2));
+  outputElement.textContent = `${temperature} °${fromCelsius ? "C" : "F"} = ${result} °${fromCelsius ? "F" : "C"}`;
 });
-

@@ -2,22 +2,26 @@
 <html lang="en-US">
 <head>
   <link href="styles.css" rel="stylesheet">
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Temperature Conversion</title>
 </head>
 <body>
-  <label for="input1">Enter first point: </label>
-  <input type="number" id="input1"><br>
-  <label for="input2">Enter second point: </label>
-  <input type="number" id="input2">
-  <button id="calculate" onclick="calculateAverage()">Calculate Average</button>
-  <p id="output"></p>
-
-<footer>
-<p> Built with</p>
-</footer>
+  <main>
+    <h1>Temperature Converter</h1>
+    <form id="converter" novalidate>
+      <label for="temperature">Temperature:</label>
+      <input type="number" id="temperature" step="any" required>
+      <label for="unit">Convert from:</label>
+      <select id="unit">
+        <option value="C">Celsius to Fahrenheit</option>
+        <option value="F">Fahrenheit to Celsius</option>
+      </select>
+      <button type="submit">Convert</button>
+    </form>
+    <p id="output" role="status" aria-live="polite"></p>
+  </main>
 </body>
 </html>
 
