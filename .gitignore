@@ -1,3 +1,6 @@
 node_modules/
-/tests/
-
+/tests/*
+!/tests/browser.py
+!/tests/converter.test.cjs
+!/tests/advanced.test.cjs
+/docs/

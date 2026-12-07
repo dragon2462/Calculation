@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <script src="assets/js/advanced/models.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business break-even</title>
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/advanced/forms.js" defer></script>
+</head>
+<body>
+  <button class="menu-toggle" hidden aria-haspopup="dialog" aria-controls="calculator-menu">Calculators</button>
+  <dialog id="calculator-menu" aria-label="Calculators">
+    <button type="button">Close menu</button>
+  </dialog>
+  <nav aria-label="Calculators">
+    <a href="index.html">Temperature</a>
+    <a href="average.html">Average</a>
+    <a href="percentage.html">Percentage</a>
+    <a href="length.html">Length</a>
+    <a href="tip.html">Tip &amp; Split</a>
+    <a href="shopping.html">Shopping</a>
+    <a href="elapsed.html">Elapsed time</a>
+    <a href="area.html">Area</a>
+    <a href="speed.html">Speed</a>
+    <a href="volume.html">Volume</a>
+    <a href="recipe.html">Recipe scaling</a>
+    <a href="mortgage.html">Mortgage affordability</a>
+    <a href="debt.html">Debt repayment</a>
+    <a href="pricing.html" aria-current="page">Business break-even</a>
+    <a href="energy.html">EV vs. gas</a>
+    <a href="savings.html">Savings goals</a>
+    <a href="schedule.html">Project schedule</a>
+  </nav>
+  <main><h1>Business break-even</h1>
+<p>Compare whole units required each month at two selling prices.</p><form data-model="pricing">
+<label>Monthly fixed costs ($)<input name="fixed" type="number" value="" min="0" step="any" required></label>
+<label>Variable cost per unit ($)<input name="cost" type="number" value="" min="0" step="any" required></label>
+<label>Selling price ($)<input name="price" type="number" value="" min="0" step="any" required></label>
+<label>Alternative price ($)<input name="alt" type="number" value="" min="0" step="any" required></label>
+<button type="submit">Calculate</button></form><output aria-live="polite"></output>
+  </main>
+</body>
+</html>

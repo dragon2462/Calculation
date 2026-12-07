@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <script src="assets/js/calculators/shared.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discount &amp; sales tax</title>
+  <script src="assets/js/navigation.js" defer></script>
+</head>
+<body>
+  <button class="menu-toggle" hidden aria-haspopup="dialog" aria-controls="calculator-menu">Calculators</button>
+  <dialog id="calculator-menu" aria-label="Calculators">
+    <button type="button">Close menu</button>
+  </dialog>
+  <nav aria-label="Calculators">
+    <a href="index.html">Temperature</a>
+    <a href="average.html">Average</a>
+    <a href="percentage.html">Percentage</a>
+    <a href="length.html">Length</a>
+    <a href="tip.html">Tip &amp; Split</a>
+    <a href="shopping.html" aria-current="page">Shopping</a>
+    <a href="elapsed.html">Elapsed time</a>
+    <a href="area.html">Area</a>
+    <a href="speed.html">Speed</a>
+    <a href="volume.html">Volume</a>
+    <a href="recipe.html">Recipe scaling</a>
+    <a href="mortgage.html">Mortgage affordability</a>
+    <a href="debt.html">Debt repayment</a>
+    <a href="pricing.html">Business break-even</a>
+    <a href="energy.html">EV vs. gas</a>
+    <a href="savings.html">Savings goals</a>
+    <a href="schedule.html">Project schedule</a>
+  </nav>
+  <main>
+    <h1>Discount &amp; sales tax</h1>
+    <form id="shopping">
+      <label for="price">Original price ($)</label>
+      <input id="price" name="price" type="number" min="0" step="0.01" required>
+      <label for="discount">Discount (%)</label>
+      <input id="discount" name="discount" type="number" min="0" max="100" step="any" required>
+      <label for="second">Second discount (%)</label>
+      <input id="second" name="second" type="number" step="any" min="0" max="100" value="0">
+      <label for="offer">Compare with a single discount (%) (optional)</label>
+      <input id="offer" name="offer" type="number" step="any" min="0" max="100">
+      <label for="tax">Sales tax after discount (%)</label>
+      <input id="tax" name="tax" type="number" min="0" value="0" step="any" required>
+      <button>Calculate</button>
+    </form>
+    <p id="output" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
+

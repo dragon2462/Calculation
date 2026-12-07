@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <script src="assets/js/advanced/models.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project schedule</title>
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/advanced/forms.js" defer></script>
+</head>
+<body>
+  <button class="menu-toggle" hidden aria-haspopup="dialog" aria-controls="calculator-menu">Calculators</button>
+  <dialog id="calculator-menu" aria-label="Calculators">
+    <button type="button">Close menu</button>
+  </dialog>
+  <nav aria-label="Calculators">
+    <a href="index.html">Temperature</a>
+    <a href="average.html">Average</a>
+    <a href="percentage.html">Percentage</a>
+    <a href="length.html">Length</a>
+    <a href="tip.html">Tip &amp; Split</a>
+    <a href="shopping.html">Shopping</a>
+    <a href="elapsed.html">Elapsed time</a>
+    <a href="area.html">Area</a>
+    <a href="speed.html">Speed</a>
+    <a href="volume.html">Volume</a>
+    <a href="recipe.html">Recipe scaling</a>
+    <a href="mortgage.html">Mortgage affordability</a>
+    <a href="debt.html">Debt repayment</a>
+    <a href="pricing.html">Business break-even</a>
+    <a href="energy.html">EV vs. gas</a>
+    <a href="savings.html">Savings goals</a>
+    <a href="schedule.html" aria-current="page">Project schedule</a>
+  </nav>
+  <main><h1>Project schedule</h1>
+<p>Durations are whole calendar days, including weekends. Finish is the date the last task is complete, counted from the start date. Separate prerequisite task names with commas.</p><form data-model="schedule">
+<label>Project start date<input name="start" type="date" value=""  required></label>
+<div data-rows></div><template><fieldset><legend>Task</legend><label>Task name<input name="name" type="text" value="" pattern="[^,]+" required></label><label>Duration (days)<input name="days" type="number" value="" min="0" max="36500" step="1" required></label><label>Prerequisite names (optional)<input name="deps"></label><button type="button" data-remove>Remove</button></fieldset></template><button type="button" data-add>Add task</button>
+<button type="submit">Calculate</button></form><output aria-live="polite"></output>
+  </main>
+</body>
+</html>

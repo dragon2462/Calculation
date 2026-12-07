@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <script src="assets/js/calculators/percentage.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage Calculator</title>
+  <script src="assets/js/navigation.js" defer></script>
+</head>
+<body>
+  <button class="menu-toggle" hidden aria-haspopup="dialog" aria-controls="calculator-menu">Calculators</button>
+  <dialog id="calculator-menu" aria-label="Calculators">
+    <button type="button">Close menu</button>
+  </dialog>
+  <nav aria-label="Calculators">
+    <a href="index.html">Temperature</a>
+    <a href="average.html">Average</a>
+    <a href="percentage.html" aria-current="page">Percentage</a>
+    <a href="length.html">Length</a>
+    <a href="tip.html">Tip &amp; Split</a>
+    <a href="shopping.html">Shopping</a>
+    <a href="elapsed.html">Elapsed time</a>
+    <a href="area.html">Area</a>
+    <a href="speed.html">Speed</a>
+    <a href="volume.html">Volume</a>
+    <a href="recipe.html">Recipe scaling</a>
+    <a href="mortgage.html">Mortgage affordability</a>
+    <a href="debt.html">Debt repayment</a>
+    <a href="pricing.html">Business break-even</a>
+    <a href="energy.html">EV vs. gas</a>
+    <a href="savings.html">Savings goals</a>
+    <a href="schedule.html">Project schedule</a>
+  </nav>
+  <main>
+    <h1>Percentage Calculator</h1>
+    <form>
+      <label for="mode">Calculation</label>
+      <select id="mode"><option value="of">Percentage of a number</option><option value="change">Percentage change</option></select>
+      <label for="rate">Percentage (%)</label>
+      <input id="rate" type="number" step="any" required>
+      <label for="base">Of what number?</label>
+      <input id="base" type="number" step="any" required>
+      <button>Calculate</button>
+    </form>
+    <p id="output" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
+

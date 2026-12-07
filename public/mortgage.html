@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <script src="assets/js/advanced/models.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mortgage affordability</title>
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/advanced/forms.js" defer></script>
+  <script src="assets/js/advanced/mortgage-saves.js" defer></script>
+</head>
+<body>
+  <button class="menu-toggle" hidden aria-haspopup="dialog" aria-controls="calculator-menu">Calculators</button>
+  <dialog id="calculator-menu" aria-label="Calculators">
+    <button type="button">Close menu</button>
+  </dialog>
+  <nav aria-label="Calculators">
+    <a href="index.html">Temperature</a>
+    <a href="average.html">Average</a>
+    <a href="percentage.html">Percentage</a>
+    <a href="length.html">Length</a>
+    <a href="tip.html">Tip &amp; Split</a>
+    <a href="shopping.html">Shopping</a>
+    <a href="elapsed.html">Elapsed time</a>
+    <a href="area.html">Area</a>
+    <a href="speed.html">Speed</a>
+    <a href="volume.html">Volume</a>
+    <a href="recipe.html">Recipe scaling</a>
+    <a href="mortgage.html" aria-current="page">Mortgage affordability</a>
+    <a href="debt.html">Debt repayment</a>
+    <a href="pricing.html">Business break-even</a>
+    <a href="energy.html">EV vs. gas</a>
+    <a href="savings.html">Savings goals</a>
+    <a href="schedule.html">Project schedule</a>
+  </nav>
+  <main><h1>Mortgage affordability</h1>
+<p>Budget estimate using fixed rates and monthly payments. Enter all amounts in US dollars.</p><form data-model="mortgage">
+<fieldset id="scenario-a"><legend>Scenario A</legend>
+<label>Gross monthly income ($)<input name="income" type="number" value="" min="0" step="any" required></label>
+<label>Debt-to-income limit (%)<input name="limit" type="number" value="" min="0" max="100" step="any" required></label>
+<label>Existing monthly debt payments ($)<input name="existing" type="number" value="0" min="0" step="any" required></label>
+<label>Monthly property tax ($)<input name="tax" type="number" value="0" min="0" step="any" required></label>
+<label>Monthly home insurance ($)<input name="insurance" type="number" value="0" min="0" step="any" required></label>
+<label>Monthly HOA fees ($)<input name="hoa" type="number" value="0" min="0" step="any" required></label>
+<label>Monthly mortgage insurance ($)<input name="mi" type="number" value="0" min="0" step="any" required></label>
+<label>Down payment ($)<input name="down" type="number" value="0" min="0" step="any" required></label>
+<label>Fixed annual rate (%)<input name="apr" type="number" value="" min="0" step="any" required></label>
+<label>Additional rate to preview (%) (optional)<input name="alt" type="number" min="0" step="any"></label>
+<label>Term (whole years)<input name="years" type="number" value="30" min="1" max="100" step="1" required></label>
+</fieldset>
+<button type="button" id="compare" aria-expanded="false">Compare another scenario</button>
+<button type="submit">Calculate</button></form><output aria-live="polite"></output>
+    <details id="saved-mortgages">
+      <summary>Saved mortgage scenarios</summary>
+      <p>Save these inputs in this browser on this device.</p>
+      <label for="save-name">Calculation name</label>
+      <input id="save-name" maxlength="80">
+      <button type="button" id="save-mortgage">Save on this device</button>
+      <label for="saved-list">Saved calculations</label>
+      <select id="saved-list"></select>
+      <button type="button" id="restore-mortgage">Restore</button>
+      <button type="button" id="delete-mortgage">Delete</button>
+      <p role="status" id="save-status"></p>
+    </details>
+  </main>
+</body>
+</html>

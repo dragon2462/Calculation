@@ -1,36 +1,24 @@
 # Calculators
 
-Open `index.html` in a browser to convert temperatures, average a list of numbers, or calculate a percentage.
-No dependencies or build step are required.
+Open [public/index.html](public/index.html) directly in a browser. The site has no build step or runtime dependencies.
 
-## Local checks
+## Find your way around
 
-With Node.js 24 or newer installed, run:
+| Location | Contents |
+| --- | --- |
+| [public/](public/) | All calculator pages. The filenames here are their published URLs. |
+| [public/assets/css/](public/assets/css/) | Shared styles for desktop and mobile. |
+| [public/assets/js/navigation.js](public/assets/js/navigation.js) | Sidebar, calculator links filtering, and search aliases. |
+| [public/assets/js/calculators/](public/assets/js/calculators/) | Basic calculator form handlers. Open a page and follow its script reference to find its implementation. |
+| [public/assets/js/advanced/](public/assets/js/advanced/) | Advanced calculation models and the forms that call them. |
+| [tests/](tests/) | Node unit tests and the mobile browser integration check. |
+| [scripts/](scripts/) | Repository maintenance scripts, including the JavaScript syntax check. |
+| [docs/](docs/) | The advanced calculator roadmap and acceptance examples. |
 
-```sh
-npm run check
-npm test
-```
+## Run checks
 
-The tests exercise the form handler with a simulated DOM, covering conversion
-formulas, rounding, invalid input, overflow, and repeated submissions. They do
-not replace testing the page in a browser.
+Run `npm run check` and `npm test` from the repository root. For the mobile integration check, run `python tests/browser.py` with Chrome, Chromium, or Windows Edge installed. It serves the contents of public/ under /Calculation/ to exercise the same paths used on GitHub Pages.
 
-## GitHub Actions and Pages
+## Deploy
 
-`.github/workflows/check.yml` runs syntax checks and tests on pushes, pull
-requests, and manual runs. After checks pass on `main`, it publishes
-`index.html`, `styles.css`, and the calculator pages and scripts to GitHub Pages.
-
-Before the first deployment, open the repository's **Settings > Pages** and
-select **GitHub Actions** under **Build and deployment > Source**. Commit and
-push these files, then open the **Actions** tab to see the workflow. To retry
-manually, select **Check and deploy calculators > Run workflow** on
-`main`.
-
-The deployment's environment link shows the published URL. With the default
-Pages domain, it will be https://dragon2462.github.io/Calculation/.
-
-Workflow reference: [GitHub's static Pages template](https://github.com/actions/starter-workflows/blob/main/pages/static.yml).
-
-CI also runs a headless browser check under /Calculation/. To run it locally with Python and Chrome, Chromium, or Windows Edge installed, run "python tests/browser.py".
+Select **Settings > Pages > Source > GitHub Actions** in the repository. The [workflow](.github/workflows/check.yml) tests changes and publishes public/ after successful checks on main. The default site address is https://dragon2462.github.io/Calculation/.
