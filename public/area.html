@@ -14,7 +14,7 @@
     <button type="button">Close menu</button>
   </dialog>
   <nav aria-label="Calculators">
-    <a href="index.html">Temperature</a>
+    <a href="temperature.html">Temperature</a>
     <a href="average.html">Average</a>
     <a href="percentage.html">Percentage</a>
     <a href="length.html">Length</a>
@@ -33,6 +33,7 @@
     <a href="schedule.html">Project schedule</a>
   </nav>
   <main>
+    <a class="back-directory" href="index.html">All calculators</a>
     <h1>Rectangle area</h1>
     <form id="area">
       <label for="width">Width (m)</label>
@@ -50,7 +51,13 @@
         <input id="waste" name="waste" type="number" min="0" step="any" value="10" required>
         <label for="coverage">Coverage per pack (m&sup2;)</label>
         <input id="coverage" name="coverage" type="number" min="0" step="any" required>
-        <button>Estimate packs</button>
+        <details><summary>Compare two supplier quotes</summary>
+          <p>Use the coverage above for supplier A. Prices are in US dollars per pack.</p>
+          <label>Supplier A price per pack ($)<input name="priceA" type="number" min="0" step="0.01"></label>
+          <label>Supplier B coverage per pack (m&sup2;)<input name="coverageB" type="number" min="0" step="any"></label>
+          <label>Supplier B price per pack ($)<input name="priceB" type="number" min="0" step="0.01"></label>
+        </details>
+        <button>Calculate estimate</button>
       </form>
       <p class="result" role="status"></p>
     </details>

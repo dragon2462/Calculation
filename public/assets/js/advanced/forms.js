@@ -85,6 +85,7 @@ Home price: ${money(b.price - a.price)}`);
       if (rows.some(t => !t.name)) return 'Enter a name for each task.';
       const s = Advanced.schedule(rows.map(t => ({...t, deps: t.deps.split(',').map(d => d.trim()).filter(Boolean)})));
       const finish = new Date(n('start') + s.days * 86400000);
+      renderTimeline(s, n('start'));
       return [`Duration: ${s.days} days. Finish: ${finish.toISOString().split('T')[0]}.`,
         ...s.tasks.map(t => `${t.name}: starts day ${t.start}, finishes day ${t.end}, slack ${t.slack} days${t.slack ? '' : ' (critical)'}.`)].join('\n');
     }
@@ -93,6 +94,11 @@ Home price: ${money(b.price - a.price)}`);
 
 for (const form of document.querySelectorAll('form[data-model]')) {
   const output = form.nextElementSibling;
+  const timeline = form.dataset.model === 'schedule' && document.querySelector('#timeline');
+  const clear = () => {
+    output.textContent = '';
+    if (timeline) timeline.hidden = true;
+  };
   const template = form.querySelector('template');
   if (template) {
     const list = form.querySelector('[data-rows]');
@@ -101,7 +107,7 @@ for (const form of document.querySelectorAll('form[data-model]')) {
         row.querySelector('legend').textContent = template.content.querySelector('legend').textContent + ' ' + (i + 1);
         row.querySelector('[data-remove]').disabled = list.children.length === 1;
       });
-      output.textContent = '';
+      clear();
     };
     const add = () => {
       list.append(template.content.cloneNode(true));
@@ -113,7 +119,7 @@ for (const form of document.querySelectorAll('form[data-model]')) {
       if (event.target.matches('[data-remove]')) { event.target.closest('fieldset').remove(); refresh(); }
     };
   }
-  form.addEventListener('input', () => { output.textContent = ''; });
+  form.addEventListener('input', clear);
   if (form.dataset.model === 'savings') {
     form.elements.mode.onchange = () => {
       form.elements.amount.parentElement.firstChild.textContent = form.elements.mode.value === 'goal' ? 'Target balance ($)' : 'Monthly deposit ($)';
@@ -121,6 +127,7 @@ for (const form of document.querySelectorAll('form[data-model]')) {
   }
   form.onsubmit = event => {
     event.preventDefault();
+    clear();
     try { output.textContent = calculate(form); }
     catch (error) { output.textContent = error.message; }
   };

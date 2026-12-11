@@ -1,51 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-US">
 <head>
-  <link href="assets/css/styles.css" rel="stylesheet">
-  <script src="assets/js/calculators/temperature.js" defer></script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculators</title>
-  <script src="assets/js/navigation.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator directory</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body>
-  <button class="menu-toggle" hidden aria-haspopup="dialog" aria-controls="calculator-menu">Calculators</button>
-  <dialog id="calculator-menu" aria-label="Calculators">
-    <button type="button">Close menu</button>
-  </dialog>
-  <nav aria-label="Calculators">
-    <a href="index.html" aria-current="page">Temperature</a>
-    <a href="average.html">Average</a>
-    <a href="percentage.html">Percentage</a>
-    <a href="length.html">Length</a>
-    <a href="tip.html">Tip &amp; Split</a>
-    <a href="shopping.html">Shopping</a>
-    <a href="elapsed.html">Elapsed time</a>
-    <a href="area.html">Area</a>
-    <a href="speed.html">Speed</a>
-    <a href="volume.html">Volume</a>
-    <a href="recipe.html">Recipe scaling</a>
-    <a href="mortgage.html">Mortgage affordability</a>
-    <a href="debt.html">Debt repayment</a>
-    <a href="pricing.html">Business break-even</a>
-    <a href="energy.html">EV vs. gas</a>
-    <a href="savings.html">Savings goals</a>
-    <a href="schedule.html">Project schedule</a>
-  </nav>
+<body class="directory">
   <main>
-    <h1>Temperature Converter</h1>
-    <form id="converter" novalidate>
-      <label for="temperature">Temperature:</label>
-      <input type="number" id="temperature" step="any" required>
-      <label for="unit">Convert from:</label>
-      <select id="unit">
-        <option value="C">Celsius to Fahrenheit</option>
-        <option value="F">Fahrenheit to Celsius</option>
-      </select>
-      <button type="submit">Convert</button>
-    </form>
-    <p id="output" role="status" aria-live="polite"></p>
+    <header><h1>Calculator directory</h1>
+      <p>Compare costs, convert measurements, or plan your next project.</p>
+    </header>
+    <section class="shortcuts" aria-label="Quick calculations">
+      <a href="mortgage.html"><strong>How much house can I afford?</strong><span>Compare mortgage scenarios &#8594;</span></a>
+      <a href="average.html"><strong>What grade do I need?</strong><span>Find your final exam target &#8594;</span></a>
+      <a href="area.html"><strong>How much flooring should I buy?</strong><span>Estimate packs and compare quotes &#8594;</span></a>
+    </section>
+    <div class="topic-grid"><section><h2>Money &amp; business</h2><ul><li><a href="mortgage.html">Mortgage affordability</a></li><li><a href="debt.html">Debt repayment</a></li><li><a href="savings.html">Savings goals</a></li><li><a href="pricing.html">Business break-even</a></li><li><a href="energy.html">EV vs. gas</a></li></ul></section>
+<section><h2>Everyday math</h2><ul><li><a href="average.html">Averages &amp; grades</a></li><li><a href="percentage.html">Percentages</a></li><li><a href="tip.html">Tip &amp; split</a></li><li><a href="shopping.html">Shopping discounts</a></li><li><a href="recipe.html">Recipe scaling</a></li></ul></section>
+<section><h2>Measurements</h2><ul><li><a href="temperature.html">Temperature</a></li><li><a href="length.html">Length</a></li><li><a href="area.html">Area &amp; flooring</a></li><li><a href="volume.html">Volume</a></li><li><a href="speed.html">Speed &amp; pace</a></li></ul></section>
+<section><h2>Time &amp; planning</h2><ul><li><a href="elapsed.html">Elapsed time</a></li><li><a href="schedule.html">Project schedule</a></li></ul></section></div>
   </main>
 </body>
 </html>
-

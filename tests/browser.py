@@ -34,6 +34,9 @@ function choosePage(page) {
 }
 async function run() {
   await load(() => frame.src = '/Calculation/');
+  if (doc().querySelectorAll('.topic-grid a').length !== 17) throw Error('Incomplete directory');
+  if (doc().documentElement.scrollWidth > doc().documentElement.clientWidth) throw Error('Directory width');
+  await load(() => doc().querySelector('[href="temperature.html"]').click());
   openMenu();
   const drawer = doc().querySelector('dialog');
   const motion = !frame.contentWindow.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -177,6 +180,15 @@ async function run() {
     for (const [name,value] of Object.entries(values)) form.querySelector('[name="' + name + '"]').value = value;
     form.requestSubmit();
     if (!form.nextElementSibling.textContent.includes(expected)) throw Error(model + ': ' + form.nextElementSibling.textContent);
+    if (model === 'schedule') {
+      const chart = doc().querySelector('#timeline');
+      if (chart.hidden || chart.querySelectorAll('.timeline-bar.critical').length !== 1) throw Error('Critical task missing');
+      const scroller = chart.querySelector('.timeline-scroll');
+      const label = chart.querySelector('.timeline-label');
+      const left = label.getBoundingClientRect().left;
+      scroller.scrollLeft = 80;
+      if (!scroller.scrollLeft || Math.abs(label.getBoundingClientRect().left - left) > 1) throw Error('Timeline labels moved');
+    }
     if (model === 'mortgage') {
       form.querySelector('#compare').click();
       if (form.elements.b_down.value !== '20000') throw Error('Scenario copy');
@@ -195,6 +207,14 @@ async function run() {
   packs.elements.coverage.value = 2.2;
   packs.requestSubmit();
   if (!packs.nextElementSibling.textContent.startsWith('9 packs')) throw Error('Flooring estimate');
+  packs.querySelector('details').open = true;
+  packs.elements.priceA.value = 44;
+  packs.elements.coverageB.value = 2;
+  packs.elements.priceB.value = 41;
+  packs.requestSubmit();
+  for (const value of ['$396.00','$410.00','A costs $14.00 less']) {
+    if (!packs.nextElementSibling.textContent.includes(value)) throw Error('Flooring quotes: ' + value);
+  }
   openMenu();
   await load(() => choosePage('mortgage'));
   const mortgage = doc().querySelector('form[data-model=mortgage]');

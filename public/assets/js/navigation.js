@@ -81,7 +81,7 @@ const aliases = {
   energy: 'electric vehicle fuel mileage gasoline electricity',
   savings: 'investment deposits compound interest growth target',
   schedule: 'project schedule critical path slack tasks dependencies',
-  index: 'temperature fahrenheit celsius', average: 'mean list numbers grades weighted coursework final exam target',
+  temperature: 'temperature fahrenheit celsius', average: 'mean list numbers grades weighted coursework final exam target',
   percentage: 'percent change', length: 'distance inches miles meters',
   tip: 'bill split gratuity', shopping: 'tax sale price comparison discount',
   elapsed: 'time date days calendar', area: 'rectangle surface flooring material pack waste coverage',
@@ -99,7 +99,7 @@ navigation.append(empty);
 const links = [...navigation.querySelectorAll('a')];
 const categories = {
   'Everyday math': ['average', 'percentage', 'tip', 'shopping', 'recipe'],
-  'Measurements': ['index', 'length', 'area', 'volume', 'speed'],
+  'Measurements': ['temperature', 'length', 'area', 'volume', 'speed'],
   'Money & business': ['mortgage', 'debt', 'savings', 'pricing', 'energy'],
   'Time & planning': ['elapsed', 'schedule'],
 };
